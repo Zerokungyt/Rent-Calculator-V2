@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login | Rent Calculator</title>
+  <script src="js/theme.js?v=8.2"></script>
+  <link rel="stylesheet" href="css/style.css?v=8.2">
+</head>
+
+<body data-login>
+<script src="js/firebase.local.js"></script>
+<script src="js/session.js"></script>
+<script src="js/owner.local.js"></script>
+<script src="js/shell.js?v=8.3"></script>
+
+<main class="login-box">
+    <div class="scene"></div>
+    <section class="loginChoices">
+      <h1>ยินดีต้อนรับ</h1>
+      <p>เข้าสู่ระบบ Rent Calculator</p>
+      <button type="button" id="googleLogin" disabled>เข้าสู่ระบบด้วย Google</button>
+      <div id="authStatus" role="status">กำลังเชื่อมต่อ Google…</div>
+      <p class="notice">Google จัดการรหัสผ่านของคุณ ข้อมูลมิเตอร์และอัตราแยกตามบัญชี เก็บเฉพาะในเบราว์เซอร์นี้ ไม่มีการซิงค์ข้ามอุปกรณ์</p>
+      <div id="feedback" role="status"></div><details><summary>เข้าสู่ระบบเจ้าของเดิมในเครื่อง</summary>
+      <p class="notice">ใช้รหัสผ่านในเครื่องเท่านั้น ห้ามกรอกรหัสผ่าน Google</p>
+      <form onsubmit="login(); return false">
+      <label>ชื่อผู้ใช้<input id="username" autocomplete="username" placeholder="Your name"></label>
+      <label>รหัสผ่าน<input id="password" autocomplete="current-password" type="password" placeholder="Password"></label>
+      <button id="ownerLogin">เข้าสู่ระบบ →</button>
+      <div role="alert" id="error">ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง</div>
+    </form></details></section>
+</main>
+<script src="js/identity.js"></script>
+<script src="js/auth.js"></script>
+
+</body></html>

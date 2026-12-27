@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>คำนวณค่าเช่ารายไตรมาส</title>
+  <script src="js/theme.js?v=8.2"></script>
+<link rel="stylesheet" href="css/style.css?v=8.2">
+
+</head>
+<body inert>
+<p role="status" class="notice" id="authStatus">กำลังตรวจสอบบัญชี…</p>
+<script src="js/firebase.local.js"></script>
+<script src="js/session.js"></script>
+<script type="text/plain" data-page="js/shell.js?v=8.3"></script>
+<main hidden class="dashboard">
+
+  <header data-section="QUARTERLY RENT">
+    <h1>คำนวณค่าเช่ารายไตรมาส</h1>
+  </header>
+
+  <div class="filters">
+    <label>ปี<select aria-label="ปี" id="yearSelect">
+      <option value="">-- เลือกปี --</option>
+      <option>2025</option>
+      <option>2026</option>
+      <option>2027</option>
+      <option>2028</option>
+      <option>2029</option>
+      <option>2030</option>
+    </select></label>
+
+    <label>ไตรมาส<select aria-label="ไตรมาส" id="quarterSelect">
+      <option value="">-- เลือกไตรมาส --</option>
+      <option>Q1</option>
+      <option>Q2</option>
+      <option>Q3</option>
+      <option>Q4</option>
+    </select></label>
+
+    <button class="btn-calc" onclick="renderCalc()">คำนวณ</button>
+  </div>
+
+  <!-- Modal ใบเสร็จ -->
+  <dialog aria-label="ใบเสร็จ" id="receiptModal">
+    <div class="modal-content">
+      <div id="receiptContent"></div>
+      <button class="closeBtn" onclick="closeReceipt()">ปิด</button>
+    </div>
+  </dialog>
+
+  <!-- กลับ Dashboard -->
+  <div>
+    <button class="logout" onclick="goDashboard()">← หน้าหลัก</button>
+  </div>
+  <div class="credit">Rent Calculator by Local Owner</div>
+
+</main>
+
+<script type="text/plain" data-page="js/common.js"></script>
+<script type="text/plain" data-page="js/records.js?v=8.3"></script>
+<script type="text/plain" data-page="js/rates.js"></script>
+<script type="text/plain" data-page="js/calculator.js?v=8.3"></script>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard | Rent Calculator</title>
+  <script src="js/theme.js?v=8.2"></script>
+  <link rel="stylesheet" href="css/style.css?v=8.2">
+</head>
+<body inert>
+<p role="status" class="notice" id="authStatus">กำลังตรวจสอบบัญชี…</p>
+<script src="js/firebase.local.js"></script>
+<script src="js/session.js"></script>
+<script type="text/plain" data-page="js/shell.js?v=8.3"></script>
+
+  <main hidden class="dashboard">
+
+    <section class="hero">
+      <small>RENT CALCULATOR</small>
+      <h1>สวัสดี <span data-name>Owner</span></h1>
+      <p>จัดการค่าเช่าและค่าน้ำค่าไฟรายไตรมาส</p>
+      <a class="primary" href="records/records.html?v=8.3"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 12h16M12 4v16"/></svg>บันทึกมิเตอร์</a>
+    </section>
+    <h2>เมนูหลัก</h2>
+    <div class="actions">
+      <a href="records/records.html?v=8.3"><i data-icon="folder"></i><strong>ข้อมูลรายเดือน</strong><span>เลือกปี ไตรมาส และเดือน</span></a>
+      <a href="calculator.html?v=8.3"><i data-icon="calc"></i><strong>คำนวณค่าเช่า</strong><span>ดูใบเสร็จรายไตรมาส</span></a>
+      <a href="account.html?v=8.3"><i data-icon="user"></i><strong>บัญชีผู้ใช้</strong><span>ตั้งค่าและออกจากระบบ</span></a>
+      <a href="about.html?v=8.3"><i data-icon="info"></i><strong>เกี่ยวกับแอป</strong><span>เวอร์ชันและผู้พัฒนา</span></a>
+    </div>
+    <h2>อัตราค่าบริการ</h2>
+    <div class="rates">
+      <div><i data-icon="drop"></i>น้ำหน้า<strong>15 <span>บาท/หน่วย</span></strong></div>
+      <div><i data-icon="drop"></i>น้ำหลัง<strong>15 <span>บาท/หน่วย</span></strong></div>
+      <div><i data-icon="bolt"></i>ค่าไฟ<strong>6 <span>บาท/หน่วย</span></strong></div>
+      <div><i data-icon="home"></i>ค่าเช่า<strong>6,000 <span>บาท/เดือน</span></strong></div>
+    </div>
+  </main>
+</body></html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Select Year</title>
+  <script src="../js/theme.js?v=8.2"></script>
+  <link rel="stylesheet" href="../css/style.css?v=8.2">
+</head>
+<body inert>
+<p role="status" class="notice" id="authStatus">กำลังตรวจสอบบัญชี…</p>
+<script src="../js/firebase.local.js"></script>
+<script src="../js/session.js"></script>
+<script type="text/plain" data-page="../js/shell.js?v=8.3"></script>
+
+<main hidden class="dashboard">
+
+  <header data-section="METER READINGS">
+    <h1>เลือกปี</h1>
+  </header>
+
+  <!-- ปุ่มดูข้อมูลที่กรอก -->
+  <button class="card" onclick="goRecordsOverview()">
+     ดูข้อมูลที่กรอกแล้ว
+  </button>
+
+  <!-- เลือกปี -->
+  <div class="grid">
+    <button class="card" onclick="go(2025)">2025</button>
+    <button class="card" onclick="go(2026)">2026</button>
+    <button class="card" onclick="go(2027)">2027</button>
+    <button class="card" onclick="go(2028)">2028</button>
+    <button class="card" onclick="go(2029)">2029</button>
+    <button class="card" onclick="go(2030)">2030</button>
+  </div>
+
+  <!-- ปุ่มกลับ Dashboard (ล่างสุด) -->
+  <div>
+    <button class="logout" onclick="goDashboard()">
+      ← หน้าหลัก
+    </button>
+  </div>
+  <div class="credit">Rent Calculator by Local Owner</div>
+
+</main>
+
+<script type="text/plain" data-page="">
+
+
+function go(y) {
+  rentSession.setItem("rent:v2:year", y);
+  location.href = "quarter.html?v=8.3";
+}
+
+function goDashboard() {
+  location.href = "../dashboard.html?v=8.3";
+}
+
+function goRecordsOverview() {
+  location.href = "records-overview.html?v=8.3";
+}
+</script>
+
+</body>
+</html>

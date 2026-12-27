@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Account | Rent Calculator</title>
+  <script src="js/theme.js?v=8.2"></script>
+  <link rel="stylesheet" href="css/style.css?v=8.2">
+</head>
+<body inert>
+<p role="status" class="notice" id="authStatus">กำลังตรวจสอบบัญชี…</p>
+<script src="js/firebase.local.js"></script>
+<script src="js/session.js"></script>
+<script src="js/owner.local.js"></script>
+<script type="text/plain" data-page="js/shell.js?v=8.3"></script>
+
+  <main hidden class="dashboard">
+
+    <header data-section="ACCOUNT">
+      <h1>บัญชีผู้ใช้</h1>
+    </header>
+    <a class="primary" href="rates.html?v=8.3">ตั้งค่าอัตราค่าน้ำ ไฟ และค่าเช่า →</a>
+
+
+    <p class="notice">บัญชีและรูปเก็บในเบราว์เซอร์นี้เท่านั้น ไม่มีการรักษาความปลอดภัยฝั่งเซิร์ฟเวอร์</p>
+    <div class="settings">
+      <section class="card"><h2>รูปลักษณ์</h2><div data-theme-picker></div></section>
+      <section class="card">
+        <h2><i data-icon="user"></i>โปรไฟล์</h2>
+        <div class="portrait" data-photo></div>
+        <div class="row">
+          <button type="button" id="upload">เพิ่มรูป</button>
+          <input hidden type="file" id="file" accept="image/jpeg,image/png,image/webp">
+          <button id="remove" class="secondary">ลบรูป</button>
+        </div>
+        <form id="profile">
+          <label>ชื่อที่แสดง<input name="displayName" maxlength="50" required></label>
+          <label>ชื่อผู้ใช้<input name="username" autocomplete="username" maxlength="64" required></label>
+          <div id="verification" hidden></div>
+          <button>บันทึกโปรไฟล์</button>
+          <div role="status"></div>
+        </form>
+      </section>
+      <section id="googleDetails" class="card" hidden>
+        <h2>บัญชี Google</h2>
+        <p data-name></p>
+        <p class="notice">Google จัดการรหัสผ่านของคุณ โปรดเปลี่ยนรหัสผ่านที่ Google</p>
+        <button type="button" class="secondary" id="restoreGoogle">คืนชื่อและรูปจาก Google</button>
+      </section>
+      <form id="security" class="card" hidden>
+        <h2>เปลี่ยนรหัสผ่าน</h2>
+        <button>บันทึกรหัสผ่าน</button>
+        <div role="status"></div>
+      </form>
+    </div>
+    <section class="card" id="backup">
+      <h2>สำรองและกู้คืนข้อมูล</h2>
+      <p>เฉพาะเลขมิเตอร์และประวัติอัตราของบัญชีนี้ในเบราว์เซอร์นี้</p>
+      <button id="download">ส่งออก JSON</button>
+      <button id="previous" class="secondary" hidden>ดาวน์โหลดข้อมูลก่อนกู้คืนครั้งล่าสุด</button>
+      <label class="restoreFile">กู้คืนข้อมูล
+        <input id="importFile" type="file" accept=".json,application/json">
+        <span>เลือกไฟล์ JSON</span>
+      </label>
+      <div role="status" id="summary"></div>
+      <pre id="changes"></pre>
+      <button hidden id="applyBackup">ตรวจสอบและยืนยันการกู้คืน</button>
+    </section>
+    <div class="accountActions">
+      <button class="logout" data-logout>ออกจากระบบ</button>
+      <a class="backBtn" href="dashboard.html?v=8.3">← กลับไปหน้า Dashboard</a>
+    </div>
+    <div class="credit">Rent Calculator by Local Owner</div>
+  </main>
+  <script type="text/plain" data-owner data-page="js/identity.js"></script>
+  <script type="text/plain" data-page="js/account.js"></script>
+  <script type="text/plain" data-page="js/records.js?v=8.3"></script>
+  <script type="text/plain" data-page="js/backup.js"></script>
+</body></html>

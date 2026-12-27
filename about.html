@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+<title>เกี่ยวกับแอป | Rent Calculator</title>
+  <script src="js/theme.js?v=8.2"></script>
+  <link rel="stylesheet" href="css/style.css?v=8.2">
+</head>
+<body inert>
+<p role="status" class="notice" id="authStatus">กำลังตรวจสอบบัญชี…</p>
+<script src="js/firebase.local.js"></script>
+<script src="js/session.js"></script>
+<script type="text/plain" data-page="js/shell.js?v=8.3"></script>
+
+  <main hidden class="dashboard">
+
+    <header data-section="APPLICATION">
+      <h1>เกี่ยวกับแอป</h1>
+    </header>
+
+    <!-- APP CARD -->
+    <div class="card">
+      <h2> Rent Calculator</h2>
+      <p>
+        Web / app สำหรับคำนวณค่าเช่าบ้านรายไตรมาส<br>
+        แยกน้ำ / ไฟ / ค่าเช่าอย่างเป็นระบบ
+      </p>
+    </div>
+
+    <!-- DETAILS -->
+    <div class="card">
+      <p><strong>Version:</strong> 1.0.0</p>
+      <p><strong>Developer:</strong> Local Owner</p>
+      <p><strong>Storage:</strong> Browser (Local / Session)</p>
+      <p><strong>Hosting:</strong> GitHub Pages</p>
+    </div>
+
+    <!-- CREDIT -->
+    <div class="card">
+      Rent Calculator by Local Owner 
+    </div>
+
+    <!-- BACK -->
+    <button class="backBtn" onclick="goBack()">
+      ← กลับไปหน้า Dashboard
+    </button>
+    <div class="credit">Rent Calculator by Local Owner</div>
+
+  </main>
+
+  <script type="text/plain" data-page="">
+    
+
+    function goBack() {
+      window.location.href = "dashboard.html?v=8.3";
+    }
+  </script>
+
+</body>
+</html>

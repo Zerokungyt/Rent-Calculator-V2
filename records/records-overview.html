@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ภาพรวมข้อมูลรายเดือน</title>
+  <script src="../js/theme.js?v=8.2"></script>
+  <link rel="stylesheet" href="../css/style.css?v=8.2">
+  
+</head>
+<body inert>
+<p role="status" class="notice" id="authStatus">กำลังตรวจสอบบัญชี…</p>
+<script src="../js/firebase.local.js"></script>
+<script src="../js/session.js"></script>
+<script type="text/plain" data-page="../js/shell.js?v=8.3"></script>
+
+<main hidden class="dashboard">
+  <header data-section="MONTHLY RECORDS"><h1>ภาพรวมข้อมูลรายเดือน</h1></header>
+
+  <div class="year-select-container">
+    <label for="yearSelect">เลือกปี:</label>
+    <select id="yearSelect"></select>
+  </div>
+
+  <div id="quarterContainer"></div>
+
+  <!-- Modal -->
+  <dialog aria-label="ข้อมูลมิเตอร์" id="monthModal">
+    <div class="modal-content" id="monthContainer"></div>
+  </dialog>
+
+  <div>
+    <button class="logout" onclick="goDashboard()">← หน้าหลัก</button>
+  </div>
+  <div class="credit">Rent Calculator by Local Owner</div>
+</main>
+
+<script type="text/plain" data-page="../js/records.js?v=8.3"></script>
+<script type="text/plain" data-page="">
+if(rentSession.getItem("rent:v2:meterSaved")){
+  rentSession.removeItem("rent:v2:meterSaved");
+  notifySaved("บันทึกมิเตอร์แล้ว");
+}
+const yearSelect = document.getElementById("yearSelect");
+for(let y=2025;y<=2030;y++){
+  const opt = document.createElement("option");
+  opt.value=y; opt.textContent=y;
+  yearSelect.appendChild(opt);
+}
+yearSelect.value = rentSession.getItem("rent:v2:year") || 2025;
+
+yearSelect.onchange = ()=> renderQuarters(yearSelect.value);
+renderQuarters(yearSelect.value);
+</script>
+
+</body>
+</html>

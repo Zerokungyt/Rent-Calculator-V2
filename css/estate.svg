@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300">
+<defs>
+ <pattern id="slats" width="5" height="5" patternUnits="userSpaceOnUse"><path stroke="#c6aa77" stroke-width=".65" d="M1 0v5"/></pattern>
+ <pattern id="glass" width="24" height="80" patternUnits="userSpaceOnUse"><path stroke="#d6bb89" stroke-width="1" d="M1 0v80M4 0v80"/></pattern>
+ <g id="pine" fill="#102640" stroke="#bfa77c" stroke-width=".85">
+  <path d="M0 0Q-28 -12 -2 -138Q1 -151 5 -123Q23 -5 0 0Z"/>
+  <path d="M0 14v-133m0 94-10-28m10 16 9-30m-9 9-6-24m6 0 6-21"/>
+ </g>
+ <g id="shrub" fill="#102640"><path d="M0 0Q-10 -10 3 -17Q8 -35 22 -27Q35 -28 37 -14Q52 -9 42 0Z"/><path d="M9 -10l4 2m2-10 4 2m8 6 3 2"/></g>
+</defs>
+<g fill="none" stroke="#dabb87" stroke-width="1" stroke-linejoin="round">
+ <circle cx="414" cy="119" r="84" opacity=".65"/>
+ <path opacity=".4" d="M60 210h540M153 182v-62h35v62m-25-67V96h15v19m-8-20V70m27 101V98h40v60m285 20V82h40v94m9 0V109h29M75 239h525M30 257h570M107 267h266m25 0h146M198 277h128M290 60h97m-126 6h69m125 32h143M90 144h154"/>
+ <use href="#pine" x="508" y="217"/><use href="#pine" x="546" y="220" transform="translate(0 -44) scale(1 1.2)"/>
+ <g fill="#102640">
+  <path d="M129 235V154l168-22 188 22v81Z"/>
+  <path d="M238 150V85l116-31 111 34v62Z"/>
+  <path d="M222 92v-8l132-38 126 40v8L354 54Z"/>
+  <path d="M354 54v93M250 146V99l91-24v70Zm117 0V75l85 25v47Z" fill="url(#glass)"/>
+  <path d="M247 110l96-25m24 1 85 24M223 139l131-23 124 25m-255 7v-19l131-24 124 26v22M354 105v42"/>
+  <path d="M108 165v-11l246-32 154 31v11l-154-29Z"/>
+  <path d="M354 135v100H153v-63Z" fill="url(#slats)"/>
+  <path d="M173 235v-58l101-14v72Zm197 0v-81l95 17v64Z" fill="url(#glass)"/>
+  <path d="M296 235v-75l44-6v81Zm10 0v-66l25-4v70Zm10-25v-18M137 177v58m5-58v58m334-58v58m5-58v58M95 235h505M91 244h433M269 235l-22 20h132l-22-20m-98 10h109"/>
+ </g>
+ <use href="#pine" x="112" y="225"/><use href="#pine" x="80" y="289" transform="scale(1 .78)"/>
+ <use href="#shrub" x="49" y="235"/><use href="#shrub" x="88" y="235"/><use href="#shrub" x="124" y="235"/>
+ <use href="#shrub" x="436" y="235"/><use href="#shrub" x="474" y="235"/><use href="#shrub" x="514" y="235"/><use href="#shrub" x="550" y="235"/>
+ <path d="M198 58q8-2 13 5 4-10 13-11m-1-16q6 0 9 4 4-7 10-7"/>
+</g></svg>

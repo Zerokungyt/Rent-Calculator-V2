@@ -1,0 +1,44 @@
+﻿<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ตั้งค่าอัตรา • Rent Calculator</title>
+  <script src="js/theme.js?v=8.2"></script>
+<link rel="stylesheet" href="css/style.css?v=8.2">
+<style>
+#prices,.period {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#prices {margin:20px 0;border-bottom:1px solid var(--line);padding-bottom:20px}
+#prices input,.period input {width:100%;min-width:0}
+.rates i {color:var(--bronze)}
+#history th {white-space:nowrap}
+@media(max-width:480px){#prices{grid-template-columns:1fr}}
+</style>
+</head>
+<body inert>
+<p role="status" class="notice" id="authStatus">กำลังตรวจสอบบัญชี…</p>
+<script src="js/firebase.local.js"></script>
+<script src="js/session.js"></script>
+<script type="text/plain" data-page="js/shell.js?v=8.3"></script>
+<main hidden class="dashboard">
+<header data-section="RATE SETTINGS"><h1>ตั้งค่าอัตรา</h1><p>อัตราที่ใช้ในเดือนนี้</p></header>
+<section class="rates" id="current"></section>
+<form class="card" id="settings" novalidate>
+<h2>กำหนดอัตราใหม่</h2>
+<p>เริ่มใช้ได้ตั้งแต่เดือนปัจจุบัน หลังเดือนที่บันทึกมิเตอร์และอัตราล่าสุด</p>
+<div class="period">
+<label>ปีที่เริ่มใช้ (ค.ศ.)<input name="year" type="number" min="2025" max="2030" required></label>
+<label>เดือนที่เริ่มใช้ (1–12)<input name="month" type="number" min="1" max="12" required></label>
+</div>
+<div id="prices"></div>
+<button class="primary">ตรวจสอบอัตราก่อนบันทึก →</button>
+</form>
+<section class="card"><h2>ประวัติอัตรา (บาท)</h2>
+<div class="scroll"><table><thead><tr><th>เริ่มใช้</th><th>น้ำหน้า</th><th>น้ำหลัง</th><th>ไฟฟ้า</th><th>ค่าเช่า</th></tr></thead><tbody id="history"></tbody></table></div>
+</section>
+</main>
+<script type="text/plain" data-page="js/records.js?v=8.3"></script>
+<script type="text/plain" data-page="js/rates.js"></script>
+<script type="text/plain" data-page="">setupRates(document.querySelector("#settings"))</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Select Month</title>
+  <script src="../js/theme.js?v=8.2"></script>
+  <link rel="stylesheet" href="../css/style.css?v=8.2">
+</head>
+<body inert>
+<p role="status" class="notice" id="authStatus">กำลังตรวจสอบบัญชี…</p>
+<script src="../js/firebase.local.js"></script>
+<script src="../js/session.js"></script>
+<script type="text/plain" data-page="../js/shell.js?v=8.3"></script>
+
+<main hidden class="dashboard">
+  <header data-section="METER READINGS">
+    <h1>เลือกเดือน</h1>
+  </header>
+
+  <div class="grid" id="monthBox"></div>
+
+  <button class="backBtn" onclick="back()">
+    ← กลับ
+  </button>
+  <div class="credit">Rent Calculator by Local Owner</div>
+</main>
+
+<script type="text/plain" data-page="">
+
+const year = Number(rentSession.getItem("rent:v2:year"));
+const q = rentSession.getItem("rent:v2:quarter");
+
+const map={
+  Q1:["Jan","Feb","Mar"],
+  Q2:["Apr","May","Jun"],
+  Q3:["Jul","Aug","Sep"],
+  Q4:["Oct","Nov","Dec"]
+};
+
+let months = map[q];
+if(year===2025 && q==="Q3") months=["Sep"];
+
+months.forEach(m=>{
+  const c=document.createElement("button");
+  c.className="card";
+  c.innerText=m;
+  c.onclick=()=>{
+    rentSession.setItem("rent:v2:month",m);
+    location.href="input.html?v=8.3";
+  };
+  monthBox.appendChild(c);
+});
+
+function back(){
+  location.href="quarter.html?v=8.3";
+}
+</script>
+
+</body>
+</html>
